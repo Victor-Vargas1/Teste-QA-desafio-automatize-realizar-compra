@@ -119,6 +119,7 @@ public class Hooks extends TestWatcher {
 		return extentReport;
 	}
 	
+	
 	public static void navigateToULRChrome(String url){
 		String downloadFilepath = System.getProperty("user.dir") + "/target/temp";
 		
@@ -128,6 +129,9 @@ public class Hooks extends TestWatcher {
 		
 		ChromeOptions options = new ChromeOptions();
 		options.setExperimentalOption("prefs", chromePrefs);
+		options.addArguments("--remote-allow-origins=*");
+		options.addArguments("--no-sandbox");
+		options.addArguments("--disable-dev-shm-usage");
 		options.addArguments("disable-infobars");
 		options.setCapability(CapabilityType.UNEXPECTED_ALERT_BEHAVIOUR, UnexpectedAlertBehaviour.ACCEPT);
 		
@@ -138,26 +142,4 @@ public class Hooks extends TestWatcher {
 		driver.navigate().to(url);
 	}
 
-	
-	public static void navigateToULRChromeMobile(String url){
-		String downloadFilepath = System.getProperty("user.dir") + "/target/temp";
-		HashMap<String, Object> chromePrefs = new HashMap<String, Object>();
-		chromePrefs.put("download.default_directory", downloadFilepath);
-		chromePrefs.put("credentials_enable_service", false);
-		
-		ChromeOptions options = new ChromeOptions();
-		options.setExperimentalOption("prefs", chromePrefs);
-		options.addArguments("disable-infobars");
-		options.addArguments("--disable-print-preview");
-			
-		Map<String, String> mobileEmulation = new HashMap<String, String>();
-		mobileEmulation.put("deviceName", "iPhone X");
-		options.setExperimentalOption("mobileEmulation", mobileEmulation);
-
-		WebDriverManager.chromedriver().setup();
-		
-		driver = new ChromeDriver(options);
-		driver.manage().window().maximize();
-		driver.navigate().to(url);
-	}
 }
